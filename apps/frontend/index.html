@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="fr" class="dark">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#07070f" />
+    <!-- The stored theme is set before the first paint, so a light page never starts dark. -->
+    <script>
+      if (localStorage.getItem("mydns_theme") === "light")
+        document.documentElement.dataset.theme = "light";
+    </script>
+    <!-- Fetched alongside the script, so the fonts are there before the first text is painted. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./src/fonts/Mali-500.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./src/fonts/Mali-600.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./src/fonts/Mali-700.woff2" />
     <title>MyDNS — Filtrage DNS</title>
   </head>
   <body>

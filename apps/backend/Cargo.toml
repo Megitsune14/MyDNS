@@ -1,0 +1,59 @@
+[package]
+name = "mydns-backend"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "mydns"
+
+[[bin]]
+name = "mydns"
+path = "src/main.rs"
+
+[dependencies]
+aide = { version = "0.15", features = ["axum-json"] }
+arc-swap = "1"
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+bcrypt = "0.19"
+crc32fast = "1"
+futures-util = { version = "0.3", default-features = false }
+idna = "1"
+jiff = "1"
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs"] }
+lru = "0.19"
+memory-stats = "1"
+mongodb = "3.11"
+rand = "0.10"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+schemars = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smallvec = "1"
+socket2 = { version = "0.6", features = ["all"] }
+sqlx = { version = "0.9", default-features = false, features = ["migrate", "postgres", "regexp", "runtime-tokio", "sqlite-bundled", "tls-rustls-aws-lc-rs"] }
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.7", features = ["compression-gzip", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+# musl's own allocator takes one global lock, which every query contends on.
+[target.'cfg(target_env = "musl")'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
+
+[dev-dependencies]
+flate2 = "1"
+hickory-proto = "0.26"
+jsonschema = { version = "0.67", default-features = false }
+tempfile = "3"
+tokio = { version = "1", features = ["test-util"] }
+tokio-tungstenite = "0.30"
+tower = { version = "0.5", features = ["util"] }

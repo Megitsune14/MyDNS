@@ -1,8 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Label({ className, ...props }: React.ComponentProps<"label">) {
-  return <label className={cn("text-sm font-medium leading-none", className)} {...props} />;
-}
+const Label = ({ className, htmlFor, ...props }: React.ComponentProps<"label">) => {
+  return (
+    <label htmlFor={htmlFor} className={cn("block text-sm font-semibold", className)} {...props} />
+  );
+};
 
 export { Label };

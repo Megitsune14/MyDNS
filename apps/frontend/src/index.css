@@ -1,137 +1,335 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-@theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-jp: "Shippori Mincho", ui-serif, Georgia, serif;
-  --font-heading: var(--font-jp);
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+@font-face {
+  font-family: "Mali";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Mali-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mali";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/Mali-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mali";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/Mali-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Megitsune Burst";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/MegitsuneBurst-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ChakraPetch-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ChakraPetch-700.woff2") format("woff2");
 }
 
+/* System fonts stretched to the metrics of Mali, so a late swap keeps every line in place.
+   Each value is Mali's own metric divided by size-adjust. */
+@font-face {
+  font-family: "Mali Fallback";
+  font-weight: 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 112.23%;
+  ascent-override: 93.55%;
+  descent-override: 22.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mali Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 106.75%;
+  ascent-override: 98.36%;
+  descent-override: 23.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mali Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 107.58%;
+  ascent-override: 97.6%;
+  descent-override: 23.24%;
+  line-gap-override: 0%;
+}
+
+/* The Megitsune tokens, by theme. Names and values are the design system's own. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.95 0.025 295);
-  --foreground: oklch(0.28 0.08 295);
-  --card: oklch(0.98 0.012 295);
-  --card-foreground: oklch(0.28 0.08 295);
-  --popover: oklch(0.98 0.012 295);
-  --popover-foreground: oklch(0.28 0.08 295);
-  --primary: oklch(0.58 0.2 27);
-  --primary-foreground: oklch(0.98 0.01 295);
-  --secondary: oklch(0.92 0.03 288);
-  --secondary-foreground: oklch(0.35 0.08 295);
-  --muted: oklch(0.92 0.025 289);
-  --muted-foreground: oklch(0.52 0.04 285);
-  --accent: oklch(0.78 0.1 78);
-  --accent-foreground: oklch(0.25 0.06 295);
-  --destructive: oklch(0.55 0.22 27);
-  --border: oklch(0.72 0.1 78 / 0.28);
-  --input: oklch(0.96 0.015 295);
-  --ring: oklch(0.58 0.2 27);
-  --chart-1: oklch(0.58 0.2 27);
-  --chart-2: oklch(0.72 0.1 78);
-  --chart-3: oklch(0.55 0.14 303);
-  --chart-4: oklch(0.48 0.12 288);
-  --chart-5: oklch(0.62 0.1 285);
-  --sidebar: oklch(0.93 0.03 295);
-  --sidebar-foreground: oklch(0.28 0.08 295);
-  --sidebar-primary: oklch(0.58 0.2 27);
-  --sidebar-primary-foreground: oklch(0.98 0.01 295);
-  --sidebar-accent: oklch(0.9 0.035 288);
-  --sidebar-accent-foreground: oklch(0.35 0.08 295);
-  --sidebar-border: oklch(0.72 0.1 78 / 0.22);
-  --sidebar-ring: oklch(0.58 0.2 27);
-  --shadow-card: 0 0 0 1px oklch(0.72 0.1 78 / 0.15), 0 8px 32px -8px oklch(0.5 0.08 295 / 0.25), 0 0 24px -8px oklch(0.58 0.2 27 / 0.12);
-  --shadow-panel: 0 0 0 1px oklch(0.72 0.1 78 / 0.12), 0 12px 40px -12px oklch(0.5 0.08 295 / 0.2);
-  --shadow-nav: 0 4px 24px -4px oklch(0.5 0.08 295 / 0.15);
-  --shadow-footer: 0 -4px 24px -4px oklch(0.5 0.08 295 / 0.1);
-  --shadow-popover: 0 8px 32px -8px oklch(0.5 0.08 295 / 0.3);
+  color-scheme: dark;
+  --bg-primary: #07070f;
+  --bg-secondary: #110d20;
+  --surface-raised: #1a1430;
+  --ink: #efeaff;
+  --ink-muted: #aca2cd;
+  --violet-faint: #2a1f4d;
+  --violet-line: #3d2d6e;
+  --violet-control: #7a5dca;
+  --violet: #8b5cf6;
+  --violet-hover: #a78bfa;
+  --on-violet: #07070f;
+  --violet-bright: #c4b0ff;
+  --nebula: #c77dff;
+  --danger: #f58ad8;
+  --focus-ring: var(--violet-bright);
+  --star-bright: #efeaff;
+  --star-violet: #b06bff;
+  --star-orchid: #c77dff;
+  --star-glow: #a041f0;
+  --shadow-navbar:
+    0 8px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --glow-violet: 0 0 24px rgba(139, 92, 246, 0.45);
+  --event-cut: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --below-navbar: calc(5.5rem + var(--safe-top));
 }
 
-.dark {
-  --background: oklch(0.09 0.08 292);
-  --foreground: oklch(0.92 0.02 295);
-  --card: oklch(0.14 0.09 288);
-  --card-foreground: oklch(0.92 0.02 295);
-  --popover: oklch(0.14 0.09 288);
-  --popover-foreground: oklch(0.92 0.02 295);
-  --primary: oklch(0.58 0.2 27);
-  --primary-foreground: oklch(0.98 0.01 295);
-  --secondary: oklch(0.18 0.08 289);
-  --secondary-foreground: oklch(0.88 0.02 295);
-  --muted: oklch(0.16 0.07 288);
-  --muted-foreground: oklch(0.65 0.04 285);
-  --accent: oklch(0.72 0.1 78);
-  --accent-foreground: oklch(0.15 0.06 295);
-  --destructive: oklch(0.55 0.22 27);
-  --border: oklch(0.72 0.1 78 / 0.22);
-  --input: oklch(0.12 0.06 292);
-  --ring: oklch(0.58 0.2 27);
-  --chart-1: oklch(0.58 0.2 27);
-  --chart-2: oklch(0.72 0.1 78);
-  --chart-3: oklch(0.55 0.14 303);
-  --chart-4: oklch(0.48 0.12 288);
-  --chart-5: oklch(0.62 0.1 285);
-  --sidebar: oklch(0.11 0.08 292);
-  --sidebar-foreground: oklch(0.92 0.02 295);
-  --sidebar-primary: oklch(0.58 0.2 27);
-  --sidebar-primary-foreground: oklch(0.98 0.01 295);
-  --sidebar-accent: oklch(0.16 0.08 289);
-  --sidebar-accent-foreground: oklch(0.88 0.02 295);
-  --sidebar-border: oklch(0.72 0.1 78 / 0.18);
-  --sidebar-ring: oklch(0.58 0.2 27);
-  --shadow-card: 0 0 0 1px oklch(0.72 0.1 78 / 0.12), 0 24px 80px -24px oklch(0.12 0.1 295 / 0.92), 0 0 60px -12px oklch(0.58 0.2 27 / 0.2);
-  --shadow-panel: 0 0 0 1px oklch(0.72 0.1 78 / 0.1), 0 24px 64px -16px oklch(0.1 0.1 295 / 0.85);
-  --shadow-nav: 0 8px 32px -8px oklch(0.08 0.08 295 / 0.9);
-  --shadow-footer: 0 -8px 32px -8px oklch(0.08 0.08 295 / 0.7);
-  --shadow-popover: 0 16px 48px -12px oklch(0.08 0.1 295 / 0.95);
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #f8f6ff;
+  --bg-secondary: #ede8fb;
+  --surface-raised: #ffffff;
+  --ink: #150e2b;
+  --ink-muted: #564b7a;
+  --violet-faint: #ddd3f7;
+  --violet-line: #c9baf0;
+  --violet-control: #7d5ccb;
+  --violet: #6d3be0;
+  --violet-hover: #5727c4;
+  --on-violet: #ffffff;
+  --violet-bright: #5423c2;
+  --nebula: #8e2bb8;
+  --danger: #9d1572;
+  --star-bright: #3b2a7a;
+  --star-violet: #6d3be0;
+  --star-orchid: #a23fd0;
+  --star-glow: #9b6bf5;
+  --shadow-navbar:
+    0 8px 32px rgba(21, 14, 43, 0.06), 0 0 0 1px rgba(109, 59, 224, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-card: 0 12px 32px rgba(84, 35, 194, 0.08);
+  --glow-violet: 0 0 24px rgba(109, 59, 224, 0.25);
+}
+
+/* Tailwind's own palette is cleared: every colour on screen has to be one of the tokens. */
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --color-*: initial;
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg-secondary);
+  --color-popover: var(--surface-raised);
+  --color-primary: var(--violet);
+  --color-primary-hover: var(--violet-hover);
+  --color-primary-foreground: var(--on-violet);
+  --color-muted: var(--violet-faint);
+  --color-muted-foreground: var(--ink-muted);
+  --color-bright: var(--violet-bright);
+  --color-live: var(--nebula);
+  --color-destructive: var(--danger);
+  --color-border: var(--violet-line);
+  --color-control: var(--violet-control);
+
+  --font-sans: "Mali", "Mali Fallback", "Nunito", system-ui, sans-serif;
+  --font-event: "Megitsune Burst", "Chakra Petch", Impact, sans-serif;
+  --font-event-text: "Chakra Petch", "Mali", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-3xl--letter-spacing: -0.01em;
+
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    /* Only this axis: the other one is the swipe that goes back on a trackpad. */
+    overscroll-behavior-y: none;
+    /* A focused field stops below the navbar instead of behind it. */
+    scroll-padding-top: var(--below-navbar);
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
+  a,
+  button,
+  input,
+  label,
+  [role="option"] {
+    touch-action: manipulation;
+  }
+  button,
+  label,
+  nav a {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body {
+    @apply bg-background text-foreground font-sans font-medium antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Grows what can be clicked around a small control, by --hit-x and --hit-y, without moving anything.
+   Measured from inside the border of the control. */
+@utility hit-area {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--hit-y, 0px) * -1) calc(var(--hit-x, 0px) * -1);
+  }
+}
+
+/* A page as tall as the screen under the navbar: one of its cards scrolls, not the page. */
+@utility page-fit {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+  @variant md {
+    height: calc(100dvh - 6.5rem - var(--safe-top) - var(--safe-bottom));
+    min-height: 30rem;
+    margin-bottom: -2rem;
+  }
+}
+
+/* An event surface: top-left and bottom-right corners cut on the diagonal, border included. */
+@utility event-surface {
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--violet-control);
+    clip-path: polygon(
+      var(--event-cut) 0,
+      100% 0,
+      100% calc(100% - var(--event-cut)),
+      calc(100% - var(--event-cut)) 100%,
+      0 100%,
+      0 var(--event-cut)
+    );
+  }
+  &::after {
+    inset: 1px;
+    background: var(--surface-raised);
+  }
+}
+
+@utility event-title {
+  font: 400 1.75rem/2rem var(--font-event);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@utility animate-event {
+  animation: event-open 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes event-open {
+  from {
+    opacity: 0;
+    scale: 1 0.6;
+  }
+}
+
+.ts-chart-host {
+  color: var(--ink-muted);
+  --ts-chart-tooltip-background: transparent;
+  --ts-chart-tooltip-color: var(--ink);
+  --ts-chart-tooltip-border: 0;
+  --ts-chart-tooltip-shadow: none;
+  --ts-chart-tooltip-font: 500 0.875rem/1.25rem var(--font-event-text);
+  --ts-chart-tooltip-padding: 0.5rem 0.75rem;
+}
+.ts-chart-tooltip {
+  --event-cut: 8px;
+  @apply event-surface;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease;
+}
+
+/* The new theme spreads from its button like the halo of a star, with a soft edge. */
+@property --reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    --reveal-edge: 120px;
+    mix-blend-mode: normal;
+    mask-image: radial-gradient(
+      circle at var(--reveal-x) var(--reveal-y),
+      #000 calc(var(--reveal) - var(--reveal-edge)),
+      transparent var(--reveal)
+    );
+    animation: theme-reveal 600ms cubic-bezier(0.45, 0, 0.25, 1) both;
+  }
+}
+
+@keyframes theme-reveal {
+  to {
+    --reveal: calc(var(--reveal-radius) + var(--reveal-edge));
   }
 }

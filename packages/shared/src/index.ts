@@ -1,2 +1,2 @@
-export * from "./types.js";
-export * from "./schemas.js";
+export * from "./client.js";
+export type * from "./schema.js";

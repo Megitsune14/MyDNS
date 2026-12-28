@@ -12,13 +12,16 @@
     }
   },
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "build": "tsrs --noCheck",
+    "generate": "openapi-typescript openapi.json --output src/schema.ts --root-types --root-types-no-schema-prefix"
   },
   "dependencies": {
-    "zod": "^3.24.2"
+    "openapi-fetch": "^0.17.0",
+    "openapi-typescript-helpers": "^0.1.0"
   },
   "devDependencies": {
-    "typescript": "^5.8.3"
+    "openapi-typescript": "^7.13.0",
+    "tsrs": "catalog:",
+    "typescript": "^5.9.3"
   }
 }

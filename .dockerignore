@@ -9,3 +9,6 @@ data
 **/*.log
 .cursor
 agent-transcripts
+**/target
+.pnpm
+bench/results

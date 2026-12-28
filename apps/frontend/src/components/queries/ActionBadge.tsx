@@ -1,18 +1,23 @@
+import type { ComponentProps } from "react";
 import type { QueryAction } from "@mydns/shared";
+import { Ban, Check, Zap, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-const labels: Record<QueryAction, string> = {
-  allowed: "Autorisé",
-  blocked: "Bloqué",
-  cached: "Cache",
+const ACTIONS: Record<
+  QueryAction,
+  { label: string; icon: LucideIcon; variant: ComponentProps<typeof Badge>["variant"] }
+> = {
+  allowed: { label: "Autorisé", icon: Check, variant: "soft" },
+  blocked: { label: "Bloqué", icon: Ban, variant: "danger" },
+  cached: { label: "Cache", icon: Zap, variant: "outline" },
 };
 
-const variants: Record<QueryAction, "allowed" | "blocked" | "cached"> = {
-  allowed: "allowed",
-  blocked: "blocked",
-  cached: "cached",
+export const ActionBadge = ({ action }: { action: QueryAction }) => {
+  const { label, icon: Icon, variant } = ACTIONS[action];
+  return (
+    <Badge variant={variant}>
+      <Icon />
+      {label}
+    </Badge>
+  );
 };
-
-export function ActionBadge({ action }: { action: QueryAction }) {
-  return <Badge variant={variants[action]}>{labels[action]}</Badge>;
-}

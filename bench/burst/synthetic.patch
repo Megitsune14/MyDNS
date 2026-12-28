@@ -1,0 +1,27 @@
+--- a/apps/backend/src/dns/server.rs
++++ b/apps/backend/src/dns/server.rs
+@@ -79,6 +79,7 @@
+ }
+ 
+ async fn serve_udp(socket: Arc<UdpSocket>, engine: Arc<Engine>) {
++    let synthetic = std::env::var_os("SYNTHETIC").is_some();
+     let mut packet = [0; MAX_UDP_QUERY];
+     let mut out = Vec::with_capacity(MAX_UDP_QUERY);
+     loop {
+@@ -90,6 +91,16 @@
+                 continue;
+             }
+         };
++        if synthetic && len >= 17 {
++            out.clear();
++            out.extend_from_slice(&packet[..len]);
++            out[2..4].copy_from_slice(&[0x81, 0x80]);
++            out[7] = 1;
++            out.extend_from_slice(&[192,12,0,1,0,1,0,0,1,44,0,4]);
++            out.extend_from_slice(if packet[13] == b'a' { &[0;4] } else { &[192,0,2,1] });
++            let _ = socket.send_to(&out,peer).await;
++            continue;
++        }
+         let client = peer.ip().to_canonical();
+         let answer = engine
+             .answer(&packet[..len], client, Transport::Udp, &mut out)
